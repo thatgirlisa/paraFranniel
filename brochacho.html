@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Navidad! | De parte de Isa</title>
+    <!-- Fuentes redondeadas y retro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIABLES DE COLOR --- */
+        :root {
+            --bg-check: #e8e0cc;
+            --bg-check-alt: #dfd5bc;
+            --frame-brown: #4e342e;
+            --stripe-1: #7d2e28; /* Rojo Rayo McQueen / Navidad */
+            --stripe-2: #66231e;
+            --awning-red: #b71c1c;
+            --awning-green: #558b2f; /* Verde Minecraft / Navidad */
+            --awning-cream: #f5e6c8;
+            --card-bg: #fffdf5;
+            --border-color: #6d4c41;
+            --accent-green: #689f38;
+            --accent-gold: #fbc02d;
+            --accent-diamond: #26c6da; /* Diamante Minecraft */
+            --text-dark: #4e342e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-check);
+            background-image: 
+                linear-gradient(45deg, var(--bg-check-alt) 25%, transparent 25%), 
+                linear-gradient(-45deg, var(--bg-check-alt) 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, var(--bg-check-alt) 75%), 
+                linear-gradient(-45deg, transparent 75%, var(--bg-check-alt) 75%);
+            background-size: 30px 30px;
+            background-position: 0 0, 0 15px, 15px -15px, -15px 0px;
+            padding: 20px 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- MARCO PRINCIPAL --- */
+        .main-container {
+            width: 100%;
+            max-width: 850px;
+            background-color: var(--frame-brown);
+            border: 5px solid #3e2723;
+            border-radius: 35px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        /* --- TOLDO SUPERIOR --- */
+        .header-awning {
+            position: relative;
+            background: repeating-linear-gradient(
+                90deg,
+                #8d6e63,
+                #8d6e63 10px,
+                #795548 10px,
+                #795548 20px
+            );
+            padding: 15px 15px 30px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-bottom: 4px solid #3e2723;
+        }
+
+        .awning-scallops {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            display: flex;
+            z-index: 1;
+        }
+
+        .scallop {
+            flex: 1;
+            height: 100%;
+            border-bottom-left-radius: 50%;
+            border-bottom-right-radius: 50%;
+            border: 3px solid #3e2723;
+            border-top: none;
+            box-shadow: inset 0 -5px 0 rgba(0,0,0,0.1);
+        }
+
+        .scallop:nth-child(3n+1) { background-color: var(--awning-cream); }
+        .scallop:nth-child(3n+2) { background-color: var(--awning-green); }
+        .scallop:nth-child(3n+3) { background-color: var(--awning-red); }
+
+        .welcome-sign {
+            position: relative;
+            z-index: 2;
+            background-color: #6d4c41;
+            border: 3px solid var(--awning-cream);
+            outline: 4px solid #3e2723;
+            border-radius: 30px;
+            padding: 12px 35px;
+            text-align: center;
+            color: var(--awning-cream);
+            margin-top: 5px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+
+        .welcome-sign h1 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 0 #3e2723;
+        }
+
+        .welcome-sign p {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+        }
+
+        /* --- CONTENEDOR INTERNO Y PESTAÑAS --- */
+        .inner-wrapper {
+            padding: 0 20px 25px 20px;
+            margin-top: -15px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .tabs-row {
+            display: flex;
+            gap: 10px;
+            padding-left: 15px;
+        }
+
+        .tab-btn {
+            background-color: #e6dcc3;
+            border: 3px solid var(--border-color);
+            border-bottom: none;
+            border-radius: 18px 18px 0 0;
+            padding: 10px 22px;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #6d4c41;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+            position: relative;
+            top: 3px;
+        }
+
+        .tab-btn:hover {
+            background-color: #fff3e0;
+        }
+
+        .tab-btn.active {
+            background-color: var(--card-bg);
+            color: var(--text-dark);
+            padding-bottom: 13px;
+            z-index: 4;
+        }
+
+        /* --- CUERPO DE LA TARJETA --- */
+        .card-body {
+            background-color: var(--card-bg);
+            border: 4px solid var(--border-color);
+            border-radius: 0 25px 25px 25px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 3;
+        }
+
+        /* --- SECCIONES (Zonas distintas) --- */
+        .tab-section {
+            display: none;
+            animation: fadeIn 0.35s ease;
+        }
+
+        .tab-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* =========================================
+           ZONA 1: INICIO
+        ========================================= */
+        .hero-banner {
+            background: repeating-linear-gradient(
+                -45deg,
+                var(--stripe-1),
+                var(--stripe-1) 18px,
+                var(--stripe-2) 18px,
+                var(--stripe-2) 36px
+            );
+            padding: 25px;
+            color: var(--awning-cream);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 4px solid var(--border-color);
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 0 #3e2723;
+        }
+
+        .hero-text p {
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .status-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .pill {
+            background-color: var(--card-bg);
+            color: var(--text-dark);
+            border: 3px solid #3e2723;
+            border-radius: 20px;
+            padding: 5px 15px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            box-shadow: 0 3px 0 #3e2723;
+        }
+
+        .pill.dark {
+            background-color: #3e2723;
+            color: var(--accent-gold);
+            border-color: var(--awning-cream);
+        }
+
+        .hero-avatar {
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+            border: 5px solid var(--card-bg);
+            outline: 3px solid #3e2723;
+            background: linear-gradient(135deg, #26c6da 50%, #d32f2f 50%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+            font-size: 3rem;
+        }
+
+        .inicio-grid {
+            display: grid;
+            grid-template-columns: 180px 1fr 1fr;
+            gap: 18px;
+            padding: 22px;
+        }
+
+        .col-left {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .mini-card {
+            background-color: #f4ebd0;
+            border: 3px dashed var(--border-color);
+            border-radius: 15px;
+            padding: 12px 8px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .mini-icon {
+            font-size: 1.9rem;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .retro-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #fff;
+            border: 3px solid var(--border-color);
+            border-radius: 12px;
+            padding: 8px 10px;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 3px 0 var(--border-color);
+        }
+
+        .retro-badge span.tag {
+            background-color: var(--awning-red);
+            color: white;
+            padding: 2px 7px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+        }
+
+        .retro-badge.mc span.tag { background-color: var(--accent-green); }
+
+        .text-box {
+            background-color: #fdf8e7;
+            border: 3px dashed #8d6e63;
+            border-radius: 18px;
+            padding: 18px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .art-box {
+            border: 4px solid var(--border-color);
+            border-radius: 18px;
+            padding: 18px;
+            text-align: center;
+            color: white;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .art-box.mcqueen {
+            background: linear-gradient(135deg, #c62828 0%, #8e0000 100%);
+            border-color: #ffb300;
+        }
+
+        .number-95 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 3rem;
+            color: #ffeb3b;
+            text-shadow: 3px 3px 0 #d84315;
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+
+        .art-box.minecraft {
+            background: linear-gradient(180deg, #5d9b3a 0%, #5d9b3a 32%, #795548 32%, #5d4037 100%);
+            border-color: #3e2723;
+        }
+
+        /* =========================================
+           ZONA 2: CARTA COMPLETA
+        ========================================= */
+        .section-padding {
+            padding: 25px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.5rem;
+        }
+
+        .circle-letter {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 34px;
+            height: 34px;
+            background-color: var(--awning-red);
+            color: white;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            border: 2px solid #3e2723;
+        }
+
+        .circle-letter.green { background-color: var(--accent-green); }
+
+        .letter-paper {
+            background-color: #fffef7;
+            background-image: linear-gradient(#e8dfc8 1px, transparent 1px);
+            background-size: 100% 2rem;
+            border: 3px dashed #8d6e63;
+            border-radius: 18px;
+            padding: 25px 28px;
+            line-height: 2rem;
+            font-size: 1.02rem;
+            min-height: 280px;
+        }
+
+        .letter-paper p {
+            margin-bottom: 1rem;
+        }
+
+        .letter-signature {
+            text-align: right;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.2rem;
+            color: var(--awning-red);
+            margin-top: 20px;
+        }
+
+        /* =========================================
+           ZONA 3: LOGROS
+        ========================================= */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .achievement-card {
+            background-color: #3e2723;
+            border: 4px solid #6d4c41;
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--awning-cream);
+            box-shadow: 0 5px 0 #271815;
+            transition: transform 0.15s ease;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .ach-icon {
+            width: 58px;
+            height: 58px;
+            background-color: #5d4037;
+            border: 3px solid var(--accent-gold);
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.9rem;
+            flex-shrink: 0;
+        }
+
+        .ach-icon.diamond { border-color: var(--accent-diamond); }
+        .ach-icon.green { border-color: #8bc34a; }
+        .ach-icon.red { border-color: #ef5350; }
+
+        .ach-info small {
+            color: var(--accent-gold);
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .ach-info h3 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+            color: #fff;
+        }
+
+        .ach-info p {
+            font-size: 0.85rem;
+            color: #e6dcc3;
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            background-color: #3e2723;
+            color: var(--awning-cream);
+            text-align: center;
+            padding: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .inicio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-banner {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+
+            .status-pills {
+                justify-content: center;
+            }
+
+            .col-left {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .retro-badge {
+                grid-column: span 2;
+            }
+
+            .achievements-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tab-btn {
+                font-size: 0.9rem;
+                padding: 8px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <!-- Toldo Superior -->
+        <header class="header-awning">
+            <div class="awning-scallops">
+                <div class="scallop"></div>
+                <div class="scallop"></div>
+                <div class="scallop"></div>
+                <div class="scallop"></div>
+                <div class="scallop"></div>
+                <div class="scallop"></div>
+                <div class="scallop"></div>
+                <div class="scallop"></div>
+                <div class="scallop"></div>
+            </div>
+            <div class="welcome-sign">
+                <h1>¡Feliz Navidad! 🎄</h1>
+                <p>Un regalo digital de parte de Isa ♪( '▽' )</p>
+            </div>
+        </header>
+
+        <div class="inner-wrapper">
+            <!-- Pestañas para cambiar de zona -->
+            <nav class="tabs-row">
+                <button class="tab-btn active" onclick="openTab('inicio', this)">⚡ Inicio</button>
+                <button class="tab-btn" onclick="openTab('carta', this)">✉️ Carta</button>
+                <button class="tab-btn" onclick="openTab('logros', this)">⛏️ Logros</button>
+            </nav>
+
+            <main class="card-body">
+                
+                <!-- =========================================
+                     ZONA 1: INICIO
+                ========================================= -->
+                <section id="inicio" class="tab-section active">
+                    <div class="hero-banner">
+                        <div class="hero-text">
+                            <h2> ¡Hola, nigga! </h2>
+                            <p>¡Tung tung sahur dice: Dale clic a las pestañas de arriba para ver tu carta y tus logros! (Si no lo haces es -1000 de aura)</p>
+                            <div class="status-pills">
+                                <span class="pill">de: Isa</span>
+                                <span class="pill dark">fecha: 24/12/2026</span>
+                            </div>
+                        </div>
+                        <div class="hero-avatar" title="Rayo McQueen y Steve">
+                           🏎️ 
+                        </div>
+                    </div>
+
+                    <div class="inicio-grid">
+                        <!-- Columna Izquierda -->
+                        <aside class="col-left">
+                            <div class="mini-card">
+                                <span class="mini-icon">🏆</span>
+                                Copa Pistón<br>de la Amistad
+                            </div>
+                            <div class="mini-card">
+                                <span class="mini-icon">💎</span>
+                                Nivel<br>67
+                            </div>
+                            <div class="retro-badge">
+                                <span class="tag">95</span> ¡Kuchau!
+                            </div>
+                            <div class="retro-badge mc">
+                                <span class="tag">MC</span> Steve Approved
+                            </div>
+                        </aside>
+
+                        <!-- Columna Central (Mensaje de Inicio pedido) -->
+                        <div class="text-box" style="display: flex; flex-direction: column; justify-content: center;">
+                            <p style="font-size: 1.05rem; font-weight: 600; color: #b71c1c; margin-bottom: 10px;">
+                                ✨ Antes de que empieces:
+                            </p>
+                            <p>
+                                <strong>Este es un pequeño detalle de parte de Isa, quiero que sepas que</strong> eres una persona increíble y valoro muchísimo nuestra amistad. Espero que este rincón te saque una sonrisa hoy.
+                            </p>
+                        </div>
+
+                        <!-- Columna Derecha -->
+                        <div style="display: flex; flex-direction: column; gap: 15px;">
+                            <div class="art-box mcqueen">
+                                <div class="number-95">95</div>
+                                <strong style="font-size: 0.9rem;">"Soy veloz... ¡Feliz Navidad!"</strong>
+                            </div>
+                            <div class="art-box minecraft">
+                                <div style="font-size: 1.8rem; margin-bottom: 4px;">🟩 ⛏️ 💎</div>
+                                <strong style="font-size: 0.9rem; text-shadow: 1px 1px 0 #000;">Modo: Navidad Épica</strong>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================
+                     ZONA 2: CARTA
+                ========================================= -->
+                <section id="carta" class="tab-section">
+                    <div class="section-padding">
+                        <div class="section-header">
+                            <span class="circle-letter">✉</span>
+                            <span>Mi Carta de Navidad para Ti</span>
+                        </div>
+
+                        <div class="letter-paper">
+                            <!-- 👇 AQUÍ PUEDES ESCRIBIR TODO LO QUE QUIERAS 👇 -->
+                            <p>
+                                Querido Franniel,
+                            </p>
+                            <p>
+                               Este año ha sido una loquera de pies a cabeza. No tengo palabras para iniciar a expresarme sobre las muchas veces que estuviste para apoyarme y ayudarme. Eres uno de los pocos amigos capaz de realmente escucharme y estar presente a pesar de todas las estupidecez que hago y probablemente seguire haciendo. Espero seas consciente de lo mucho que vales como persona y lo mucho que te quiero como amuigo. Eres muy valioso para mi, espero que nunca lleguemos a separarnos y que sepas que estare siempre cuando me necesites, siempre sin importar que. Nunca dudes que puedes contar conmigo.
+                            </p>
+                            <p>
+                                Eres el unico que realmente me dice las cosas a la cara, lo cual aprecio mucho. Soy consciente que a veces la cago demasiado -por no decir las veces que abro la boca-, pero en esas situaciones haz estado para frenarme o al menos darme cuenta de mi error. Cuando inicio este año escolar senti que el mundo se me venia encima... Los secretos, las susurraderas, las criticas que hacian a mi espalda pesaban más que nunca. Pensaba que el unico lugar donde podia pasarla bien se habia derrumbado y no solo con el cambio de sede... Me sentia demasiado mal hasta para arreglarme o pararme de la cama. Y entonces estuve contigo y con Nikki, la cual, considero la mejor decisión que pude haber tomado en toda mi vida estudiantil. Despues de estar con ustedes, me sacaban sonrisas que antes no sentia reales y momentos que espero no olvidar jamas. Espero que seas consciente que me haz sacado de muchos -MUCHOS- problemas y a pesar de todo lo que ha pasado, me sorprende que te hayas quedado, pero tampoco lo cambiaria por nada en el mundo. Podria seguir escribiendo pero se me haria 2028. Espero que nuestra amistad continue muchisimos años más.
+                            <p>
+                                ¡Que pases una excelente Navidad y un próspero Año Nuevo!
+                            </p>
+                            
+                            <div class="letter-signature">
+                                Con mucho cariño,<br>Isa 🎄
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================
+                     ZONA 3: LOGROS (10 en total)
+                ========================================= -->
+                <section id="logros" class="tab-section">
+                    <div class="section-padding">
+                        <div class="section-header">
+                            <span class="circle-letter green">★</span>
+                            <span>Logros Desbloqueados (10/10)</span>
+                        </div>
+
+                        <div class="achievements-grid">
+                            <!-- Logro 1 -->
+                            <div class="achievement-card">
+                                <div class="ach-icon">🏆</div>
+                                <div class="ach-info">
+                                    <small>¡Logro obtenido!</small>
+                                    <h3>Mejor amigo</h3>
+                                    <p>Por ser siempre el #1, como el Rayo McQueen ganando la Copa Pistón.</p>
+                                </div>
+                            </div>
+
+                            <!-- Logro 2 -->
+                            <div class="achievement-card">
+                                <div class="ach-icon diamond">💎</div>
+                                <div class="ach-info">
+                                    <small>¡Raro! Nivel Diamante</small>
+                                    <h3>El top brochacho</h3>
+                                    <p>Más valioso que encontrar diamantes en el modo supervivencia de Minecraft.</p>
+                                </div>
+                            </div>
+
+                            <!-- Logro 3 -->
+                            <div class="achievement-card">
+                                <div class="ach-icon green">🔑</div>
+                                <div class="ach-info">
+                                    <small>¡Progreso completado!</small>
+                                    <h3>Confianza desbloqueada</h3>
+                                    <p>Por escuchar, apoyar y guardar cada locura sin importar qué.</p>
+                                </div>
+                            </div>
+
+                            <!-- Logro 4 -->
+                            <div class="achievement-card">
+                                <div class="ach-icon red">🎄</div>
+                                <div class="ach-info">
+                                    <small>¡Edición Especial!</small>
+                                    <h3>Amiga desbloqueada</h3>
+                                    <p>Isa estará en tu equipo para todas las partidas y carreras del 2027.</p>
+                                </div>
+                            </div>
+
+                            <!-- Logro 5 -->
+                            <div class="achievement-card">
+                                <div class="ach-icon red">⚡</div>
+                                <div class="ach-info">
+                                    <small>¡Velocidad máxima!</small>
+                                    <h3>Pura velocidad (#95)</h3>
+                                    <p>Por responder rápido (o al menos hacer el intento) y llegar siempre a tiempo.</p>
+                                </div>
+                            </div>
+
+                            <!-- Logro 6 -->
+                            <div class="achievement-card">
+                                <div class="ach-icon green">⛏️</div>
+                                <div class="ach-info">
+                                    <small>¡Crafteo épico!</small>
+                                    <h3>Sobreviviente de 2026</h3>
+                                    <p>Sobreviviste a todos los "Creepers" y dramas del año sin perder tus bloques.</p>
+                                </div>
+                            </div>
+
+                            <!-- Logro 7 -->
+                            <div class="achievement-card">
+                                <div class="ach-icon">🤣</div>
+                                <div class="ach-info">
+                                    <small>¡Energía infinita!</small>
+                                    <h3>Risas aseguradas</h3>
+                                    <p>Por sacar una sonrisa incluso en los días que parecían un bioma del Nether.</p>
+                                </div>
+                            </div>
+
+                            <!-- Logro 8 -->
+                            <div class="achievement-card">
+                                <div class="ach-icon diamond">🛡️</div>
+                                <div class="ach-info">
+                                    <small>¡Armadura encantada!</small>
+                                    <h3>Lealtad Inquebrantable</h3>
+                                    <p>Una amistad más resistente que un pico y una armadura de Netherite.</p>
+                                </div>
+                            </div>
+
+                            <!-- Logro 9 -->
+                            <div class="achievement-card">
+                                <div class="ach-icon red">🏁</div>
+                                <div class="ach-info">
+                                    <small>¡Pista de campeones!</small>
+                                    <h3>Pit Stop de Confianza</h3>
+                                    <p>Por ser el lugar seguro para recargar energías y seguir en la carrera.</p>
+                                </div>
+                            </div>
+
+                            <!-- Logro 10 -->
+                            <div class="achievement-card">
+                                <div class="ach-icon">🎅</div>
+                                <div class="ach-info">
+                                    <small>¡Logro de temporada!</small>
+                                    <h3>Leyenda de Navidad</h3>
+                                    <p>Por abrir este pequeño detalle hecho con cariño por Isa. ¡Felices fiestas!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Pie de página -->
+                <footer class="footer">
+                    Hecho con cariño por Isa - ¡Feliz Navidad!
+                </footer>
+            </main>
+        </div>
+    </div>
+
+    <!-- Script para cambiar entre las pestañas -->
+    <script>
+        function openTab(tabId, btnElement) {
+            // Ocultar todas las secciones
+            const sections = document.querySelectorAll('.tab-section');
+            sections.forEach(sec => sec.classList.remove('active'));
+
+            // Quitar clase 'active' de todos los botones
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Mostrar la sección elegida y activar su botón
+            document.getElementById(tabId).classList.add('active');
+            btnElement.classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
